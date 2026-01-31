@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div id="flash-messages" style="position: fixed; top: 20px; right: 20px; z-index: 9999; transition: opacity 0.5s ease-out;">
+          {% for category, message in messages %}
+            <div class="card" style="padding: 1rem; border-left: 5px solid {{ '#e74a3b' if category == 'error' else '#1cc88a' }}; margin-bottom: 10px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+        <script>
+            setTimeout(function() {
+                var flash = document.getElementById('flash-messages');
+                if (flash) {
+                    flash.style.opacity = '0';
+                    setTimeout(function() { flash.remove(); }, 500);
+                }
+            }, 3000);
+        </script>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

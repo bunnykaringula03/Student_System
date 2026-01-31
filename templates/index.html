@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="landing-header">
+    <div class="logo-container">
+        <div class="logo-icon">SP</div>
+        <h1>Student Performance System</h1>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="login-card">
+        <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 0.5rem;">Welcome</h2>
+        <p style="text-align: center; color: var(--secondary-color); margin-bottom: 2rem;">Sign in to your account</p>
+        
+        <form action="{{ url_for('login') }}" method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label>Role</label>
+                <select name="role" class="form-control">
+                    <option value="admin">Admin (Faculty)</option>
+                    <option value="student">Student</option>
+                    <option value="parent">Parent</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div style="margin-top: 1rem; font-size: 0.8rem; text-align: center; color: #858796;">
+            <p>Admin: admin / admin123</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

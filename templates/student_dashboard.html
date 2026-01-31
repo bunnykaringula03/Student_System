@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar">
+    <a href="#" class="navbar-brand">Student Dashboard</a>
+    <div class="navbar-nav">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <!-- Profile Card -->
+        <div class="col" style="flex: 0 0 300px;">
+            <div class="card">
+                <div class="card-header">My Profile</div>
+                <div class="card-body">
+                    <p><strong>Name:</strong> {{ student.name }}</p>
+                    <p><strong>Roll No:</strong> {{ student.roll_number }}</p>
+                    <p><strong>Group:</strong> {{ student.group }}</p>
+                    <p><strong>Batch:</strong> {{ student.batch_year }}</p>
+                    <p><strong>Current Sem:</strong> {{ student.current_semester }}</p>
+                </div>
+            </div>
+            
+            <!-- Prediction Card -->
+            <div class="card">
+                <div class="card-header">Risk Prediction</div>
+                <div class="card-body" style="text-align: center;">
+                    <h3>Risk Level</h3>
+                    <div style="font-size: 2rem; margin: 10px 0;" class="risk-{{ prediction }}">
+                        {{ prediction }}
+                    </div>
+                    {% if reason %}
+                    <div style="background: #f8f9fc; padding: 10px; border-radius: 5px;">
+                        <strong>Reason:</strong><br>
+                        {{ reason }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts & History -->
+        <div class="col">
+            <div class="card">
+                <div class="card-header">Performance Analytics</div>
+                <div class="card-body">
+                    <canvas id="performanceChart" height="150"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Semester History</div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sem</th>
+                                <th>GPA</th>
+                                <th>Attendance</th>
+                                <th>Backlogs</th>
+                                <th>Behavior</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in records %}
+                            <tr>
+                                <td>{{ record.semester }}</td>
+                                <td>{{ record.gpa }}</td>
+                                <td>{{ record.attendance }}%</td>
+                                <td>{{ record.backlogs }}</td>
+                                <td>{{ record.behavior_score }}/10</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Prepare Data
+    const semesters = [{% for r in records %}"Sem {{ r.semester }}",{% endfor %}];
+    const gpaData = [{% for r in records %}{{ r.gpa }},{% endfor %}];
+    const attendanceData = [{% for r in records %}{{ r.attendance }},{% endfor %}];
+
+    const ctx = document.getElementById('performanceChart').getContext('2d');
+    
+    const myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: semesters,
+            datasets: [{
+                label: 'GPA',
+                data: gpaData,
+                backgroundColor: 'rgba(78, 115, 223, 0.8)',
+                borderColor: 'rgba(78, 115, 223, 1)',
+                borderWidth: 1,
+                yAxisID: 'y',
+                barPercentage: 0.4,
+                categoryPercentage: 0.8
+            }, {
+                label: 'Attendance %',
+                data: attendanceData,
+                backgroundColor: 'rgba(28, 200, 138, 0.8)',
+                borderColor: 'rgba(28, 200, 138, 1)',
+                borderWidth: 1,
+                yAxisID: 'y1',
+                barPercentage: 0.4,
+                categoryPercentage: 0.8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: { display: true, text: 'GPA', color: '#4e73df' },
+                    grid: {
+                        borderDash: [2, 2],
+                        drawBorder: false
+                    },
+                    min: 0,
+                    max: 10
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    grid: { drawOnChartArea: false },
+                    title: { display: true, text: 'Attendance %', color: '#1cc88a' },
+                    min: 0,
+                    max: 100
+                },
+            }
+        }
+    });
+</script>
+{% endblock %}

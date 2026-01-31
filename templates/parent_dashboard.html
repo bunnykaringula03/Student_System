@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav class="navbar">
+    <a href="#" class="navbar-brand">Parent Dashboard</a>
+    <div class="navbar-nav">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 style="margin-bottom: 20px;">Welcome, {{ parent.name }}</h2>
+
+    {% for child in children_data %}
+    <div class="card">
+        <div class="card-header">Student Details: {{ child.details.name }} ({{ child.details.roll_number }})</div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col">
+                    <p><strong>Group:</strong> {{ child.details.group }}</p>
+                    <p><strong>Current Sem:</strong> {{ child.details.current_semester }}</p>
+                    <p><strong>Attendance:</strong> {{ child.records[-1].attendance if child.records else 'N/A' }}%</p>
+                    
+                    <div style="margin-top: 20px; padding: 10px; border: 1px solid #eee; border-radius: 5px;">
+                        <h4>Risk Analysis</h4>
+                        <p><strong>Status:</strong> <span class="risk-{{ child.prediction }}">{{ child.prediction }}</span></p>
+                        <p><strong>Reason:</strong> {{ child.reason }}</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <h4>Academic History</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sem</th>
+                                <th>GPA</th>
+                                <th>Attendance</th>
+                                <th>Backlogs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in child.records %}
+                            <tr>
+                                <td>{{ record.semester }}</td>
+                                <td>{{ record.gpa }}</td>
+                                <td>{{ record.attendance }}%</td>
+                                <td>{{ record.backlogs }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Feedback Section -->
+    <div class="row">
+        <div class="col">
+            <div class="card">
+                <div class="card-header">Send Feedback to Faculty</div>
+                <div class="card-body">
+                    <form action="{{ url_for('send_feedback') }}" method="POST">
+                        <div class="form-group">
+                            <textarea name="message" class="form-control" rows="4" placeholder="Write your concern or feedback here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Feedback</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card">
+                <div class="card-header">Feedback History</div>
+                <div class="card-body">
+                    {% if feedbacks %}
+                        {% for fb in feedbacks %}
+                        <div style="border-bottom: 1px solid #eee; padding: 10px 0;">
+                            <p><strong>You:</strong> {{ fb.message }} <small style="color: #888;">({{ fb.timestamp.strftime('%Y-%m-%d') }})</small></p>
+                            {% if fb.reply %}
+                                <p style="margin-left: 20px; color: var(--success-color);"><strong>Faculty:</strong> {{ fb.reply }}</p>
+                            {% else %}
+                                <p style="margin-left: 20px; color: #888;"><em>Waiting for reply...</em></p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p>No feedback sent yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
