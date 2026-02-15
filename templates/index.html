@@ -3,9 +3,21 @@
 {% block content %}
 <header class="landing-header">
     <div class="logo-container">
-        <div class="logo-icon">SP</div>
+        <div class="logo-icon">
+            <img src="/static/css/logo.png" alt="Logo" style="height: 40px;">
+        </div>
         <h1>Student Performance System</h1>
     </div>
+     <nav class="nav-links">
+        <a href="#" class="tooltip">
+            About
+            <span class="tooltip-text">
+                This website stores student academic details.
+It predicts whether a student is at low, medium, or high risk in future semesters based on attendance, backlogs, and behaviour.
+
+            </span>
+        </a>
+    </nav>
 </header>
 
 <div class="hero">
@@ -33,7 +45,7 @@
             <button type="submit" class="btn btn-primary">Login</button>
         </form>
         <div style="margin-top: 1rem; font-size: 0.8rem; text-align: center; color: #858796;">
-            <p>Admin: admin / admin123</p>
+            
         </div>
     </div>
 </div>
