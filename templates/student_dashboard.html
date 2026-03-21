@@ -2,7 +2,7 @@
 
 {% block content %}
 <nav class="navbar">
-    <a href="#" class="navbar-brand">Student Dashboard</a>
+    <a href="#" class="navbar-brand">🎓 Student Dashboard</a>
     <div class="navbar-nav">
         <a href="{{ url_for('logout') }}">Logout</a>
     </div>
@@ -99,7 +99,7 @@
                 backgroundColor: 'rgba(78, 115, 223, 0.8)',
                 borderColor: 'rgba(78, 115, 223, 1)',
                 borderWidth: 1,
-                yAxisID: 'y',
+                yAxisID: 'y1',
                 barPercentage: 0.4,
                 categoryPercentage: 0.8
             }, {
@@ -135,13 +135,13 @@
                     type: 'linear',
                     display: true,
                     position: 'left',
-                    title: { display: true, text: 'GPA', color: '#4e73df' },
+                    title: { display: true, text: 'GPA %', color: '#4e73df' },
                     grid: {
                         borderDash: [2, 2],
                         drawBorder: false
                     },
                     min: 0,
-                    max: 10
+                    max: 100
                 },
                 y1: {
                     type: 'linear',
