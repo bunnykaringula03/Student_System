@@ -22,7 +22,7 @@
                     <p><strong>Attendance:</strong> {{ child.records[-1].attendance if child.records else 'N/A' }}%</p>
                     
                     <div style="margin-top: 20px; padding: 10px; border: 1px solid #eee; border-radius: 5px;">
-                        <h4>Risk Analysis</h4>
+                        <h4>Performance Analysis</h4>
                         <p><strong>Status:</strong> <span class="risk-{{ child.prediction }}">{{ child.prediction }}</span></p>
                         <p><strong>Reason:</strong> {{ child.reason }}</p>
                     </div>
