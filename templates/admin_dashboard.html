@@ -87,7 +87,7 @@
                     <th>Parent</th>
                     <th>Group</th>
                     <th>Sem</th>
-                    <th>Risk</th>
+                    <th>Performance Level</th>
                     <th>Login</th>
                     <th>Action</th>
                 </tr>
@@ -236,27 +236,27 @@
     </div>
 
 
-    <!-- ================= Risk Categories ================= -->
+    <!-- ================= Performance Categories ================= -->
     <div class="card modern-card">
-        <div class="card-header">Risk Categories</div>
+        <div class="card-header">Performance Level Categories</div>
 
         <div class="risk-grid">
             <div class="risk-box low">
-                <h3>Low Risk</h3>
+                <h3>Low Performance</h3>
                 {% for s in low_risk %}
                     <div class="risk-item">{{ s.name }}</div>
                 {% endfor %}
             </div>
 
             <div class="risk-box medium">
-                <h3>Medium Risk</h3>
+                <h3>Medium Performance</h3>
                 {% for s in medium_risk %}
                     <div class="risk-item">{{ s.name }}</div>
                 {% endfor %}
             </div>
 
             <div class="risk-box high">
-                <h3>High Risk</h3>
+                <h3>High Performance</h3>
                 {% for s in high_risk %}
                     <div class="risk-item">{{ s.name }}</div>
                 {% endfor %}
