@@ -95,12 +95,13 @@ def admin_dashboard():
         ).first()
         s.current_record = record
         if record:
-            risk, _ = predictor.predict(
+            risk, reason = predictor.predict(
                 record.attendance,
                 record.backlogs,
                 record.behavior_score,
                 record.gpa
             )
+            s.reason=reason;
         else:
             risk = "N/A"
 
@@ -338,9 +339,12 @@ def student_dashboard():
             latest.attendance,
             latest.backlogs,
             latest.behavior_score,
-            latest.gpa or 0.0
+            latest.gpa
         )
 
+    else:
+        risk="N/A"
+        s.reason+"No Data"
     return render_template(
         'student_dashboard.html',
         student=student,
